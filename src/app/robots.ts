@@ -1,15 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SITE_CONFIG } from "@/data/site";
+import { SITE } from "@/data/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = SITE_CONFIG.seo.siteUrl.replace(/\/$/, "");
-
-  return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/"],
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
-  };
+  return { rules: { userAgent: "*", allow: "/", disallow: "/api/" }, sitemap: `${SITE.url}/sitemap.xml` };
 }

@@ -1,75 +1,171 @@
 @import "tailwindcss";
+@source not "../../_previous-site";
+@source not "../../.claude";
 
-:root {
-  --bg-navy: #0b1220;
-  --bg-deep-blue: #14243b;
-  --accent-electric: #2878e5;
-  --accent-cyan: #21c5e8;
-  --surface-light: #f4f7fb;
-  --text-slate: #94a3b8;
-  --text-dark: #0b1220;
-  --text-body-light: #334155;
-  --border-dark: rgba(148, 163, 184, 0.18);
-  --border-light: #dbe4f0;
-}
-
+/* Brand navy and blue are sampled from the company brochure. */
 @theme inline {
-  --color-navy: #0b1220;
-  --color-deep-blue: #14243b;
-  --color-electric: #2878e5;
-  --color-cyan-accent: #21c5e8;
-  --color-cool-white: #f4f7fb;
-  --color-slate-grey: #94a3b8;
-
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-night: #051326;
+  --color-navy: #09294c;
+  --color-brand: #2995d1;
+  --color-sky: #8fd3fa;
+  --color-day: #f2f8fd;
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-accent: var(--accent);
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --ease-out-snap: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  scroll-behavior: smooth;
+/* Registered so the whole page can fade between night and day. */
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #f2f8fd; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #b4cde2; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #8fd3fa; }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: #0a2443; }
+
+@layer base {
+  :root,
+  [data-tone="dark"] {
+    --ink: #f2f8fd;
+    --soft: #b4cde2;
+    --accent: #8fd3fa;
+    --line: color-mix(in oklab, #8fd3fa 24%, transparent);
+    --panel: #0a2443;
+    --button: #f2f8fd;
+    --button-ink: #09294c;
+  }
+  [data-tone="light"] {
+    --ink: #09294c;
+    --soft: #3d5a78;
+    --accent: #0f6499;
+    --line: color-mix(in oklab, #09294c 18%, transparent);
+    --panel: #ffffff;
+    --button: #09294c;
+    --button-ink: #f2f8fd;
+  }
+  :root {
+    background: var(--color-night);
+    color-scheme: dark;
+    transition: --ink 0.6s, --soft 0.6s, --accent 0.6s, --panel 0.6s, background-color 0.6s;
+  }
+  :root[data-tone="light"] { background: #e3f0fa; }
+  body {
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-stretch: 116%; font-weight: 620; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a, button, input, select, textarea, summary { outline-offset: 4px; }
+  :focus-visible { outline: 2px solid var(--accent); }
+  ::selection { background: var(--color-brand); color: #fff; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Canvas behind everything */
+.stage { position: fixed; inset: 0; z-index: 0; height: 100lvh; background: radial-gradient(60% 60% at 70% 45%, #0b3a66, transparent), var(--color-night); }
+:root[data-tone="light"] .stage { background: linear-gradient(#f2f8fd, #d5eaf8); }
+.still-emblem { position: absolute; right: 8vw; top: 50%; width: min(38vw, 30rem); translate: 0 -50%; }
+@media (max-width: 767px) { .still-emblem { right: 50%; top: 27%; width: 60vw; translate: 50% -50%; } }
+
+[data-stage] { position: relative; }
+/* Not quite opaque on purpose: Chrome can clip the wrong end of a WebGL canvas that is partly
+   covered by a fully opaque layer. The difference is invisible. */
+[data-stage="solid"] { background: rgb(5 19 38 / 99.7%); color: var(--ink); }
+[data-stage="solid"][data-tone="light"] { background: rgb(242 248 253 / 99.7%); color-scheme: light; }
+
+/* Corners cut at the hexagon's angle where the browser supports it, slightly rounded elsewhere */
+@utility cut { border-radius: 4px; @supports (corner-shape: bevel) { border-radius: 14px; corner-shape: bevel; } }
+@utility cut-sm { border-radius: 3px; @supports (corner-shape: bevel) { border-radius: 9px; corner-shape: bevel; } }
+
+@utility wrap { width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+
+@utility glass {
+  background: color-mix(in oklab, var(--panel) 90%, transparent);
+  border: 1px solid var(--line);
+  @media (prefers-reduced-transparency: reduce) { background: var(--panel); }
+}
+
+.display { font-size: clamp(2.5rem, 5.6vw, 5rem); font-stretch: 122%; font-weight: 640; line-height: 1; letter-spacing: -0.025em; }
+.title { font-size: clamp(2rem, 4vw, 3.4rem); }
+
+/* Text over the scene on small screens sits on a scrim, so shapes never cross the words */
+@media (max-width: 767px) {
+  .scrim::before {
+    content: ""; position: absolute; inset: 38% 0 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(transparent, color-mix(in oklab, #06182e 88%, transparent) 26% 86%, transparent);
+  }
+  :root[data-tone="light"] .scrim::before { background: linear-gradient(transparent, color-mix(in oklab, #e3f0fa 90%, transparent) 26% 86%, transparent); }
+}
+
+/* Links whose underline draws from the left */
+@utility underlined {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s var(--ease-out-snap);
+  &:hover { background-size: 0 1px; background-position: 100% 100%; }
+}
+
+/* Cards that tilt toward the pointer, lit from where it is */
+.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s var(--ease-out-snap), border-color 0.2s; }
+.tilt::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+  background: radial-gradient(18rem circle at var(--px, 50%) var(--py, 50%), color-mix(in oklab, var(--color-brand) 32%, transparent), transparent 70%);
+}
+@media (hover: hover) { .tilt:hover::after { opacity: 1; } .tilt:hover { border-color: var(--accent); } }
+
+details.faq > summary { list-style: none; cursor: pointer; }
+details.faq > summary::-webkit-details-marker { display: none; }
+details.faq .mark { transition: rotate 0.25s var(--ease-out-snap); }
+details.faq[open] .mark { rotate: 45deg; }
+:root { interpolate-size: allow-keywords; }
+
+/* All motion is an addition: without it every element is already in its final place. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter > * { animation: enter 0.8s var(--ease-out-snap) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+  .enter > :nth-child(2) { --i: 1; }
+  .enter > :nth-child(3) { --i: 2; }
+  .enter > :nth-child(4) { --i: 3; }
+  .line { display: block; overflow: clip; overflow-clip-margin: 0.12em; }
+  .line > span { display: block; animation: line 0.9s var(--ease-out-snap) backwards; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+  details.faq::details-content { height: 0; overflow: clip; transition: height 0.3s var(--ease-out-snap), content-visibility 0.3s allow-discrete; }
+  details.faq[open]::details-content { height: auto; }
+
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .word { animation: word linear both; animation-timeline: --statement; animation-range: contain calc(var(--at) * 70%) contain calc(var(--at) * 70% + 14%); }
+    .statement { view-timeline: --statement; }
   }
 }
+.line, .line > span { display: block; }
+@keyframes enter { from { opacity: 0; translate: 0 18px; } }
+@keyframes line { from { translate: 0 105%; } }
+@keyframes rise { from { translate: 0 44px; } }
+@keyframes word { from { opacity: 0.45; } to { opacity: 1; } }
 
-body {
-  background-color: var(--bg-navy);
-  color: var(--surface-light);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
+/* Forms */
+.field { width: 100%; min-height: 3rem; padding: 0.7rem 0.95rem; background: #fff; color: #09294c; border: 1px solid #8aa5bd; transition: border-color 0.15s; }
+.field:hover { border-color: #09294c; }
+.field[aria-invalid="true"] { border-color: #b3261e; }
+.field::placeholder { color: #5d7892; }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  letter-spacing: -0.02em;
+/* The header takes the tone of whatever it is passing over */
+:root[data-header="light"] .site-header {
+  --ink: #09294c; --soft: #3d5a78; --accent: #0f6499; --panel: #ffffff; --button: #09294c; --button-ink: #f2f8fd;
+  --line: color-mix(in oklab, #09294c 18%, transparent);
 }
-
-/* Subtle architectural grid texture for futuristic corporate sections */
-.bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(40, 120, 229, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(40, 120, 229, 0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
+:root[data-header="dark"] .site-header {
+  --ink: #f2f8fd; --soft: #b4cde2; --accent: #8fd3fa; --panel: #0a2443; --button: #f2f8fd; --button-ink: #09294c;
+  --line: color-mix(in oklab, #8fd3fa 24%, transparent);
 }
-
-.bg-tech-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(20, 36, 59, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 36, 59, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* No backdrop blur over the live canvas: some browsers flicker when they re-blur it every frame.
+   Content fades out as it passes under the floating header */
+.site-header::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 7rem; z-index: -1; pointer-events: none;
+  background: linear-gradient(color-mix(in oklab, var(--veil) 90%, transparent) 45%, transparent);
 }
-
-/* Accessible focus outline across light and dark surfaces */
-:focus-visible {
-  outline: 2px solid #21c5e8;
-  outline-offset: 3px;
-}
+:root[data-header="dark"] { --veil: #05162b; }
+:root[data-header="light"] { --veil: #eff6fc; }
+.site-header { color: var(--ink); transition: --ink 0.4s, --soft 0.4s, --accent 0.4s, --panel 0.4s; }

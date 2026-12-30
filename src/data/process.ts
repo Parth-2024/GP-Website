@@ -56,7 +56,7 @@ export const DETAILED_PROCESS_STAGES: ProcessStep[] = [
     shortDescription:
       "Shape a practical technology roadmap aligned with your goals.",
     detailedDescription:
-      "We translate discovery insights into a realistic, outcome-oriented architecture and delivery plan—selecting the right combination of web/app, automation, AI, cloud software, and infrastructure.",
+      "We translate discovery insights into a realistic, outcome-oriented architecture and delivery plan, selecting the right combination of web/app, automation, AI, cloud software, and infrastructure.",
     keyOutputs: [
       "Practical solution architecture and stack selection",
       "Phased technology roadmap and milestone plan",
@@ -69,7 +69,7 @@ export const DETAILED_PROCESS_STAGES: ProcessStep[] = [
     shortDescription:
       "Engineer, develop and integrate with quality and scalability in mind.",
     detailedDescription:
-      "Our engineering workflow builds cleanly and iteratively—crafting responsive interfaces, connected automations, grounded AI workflows, custom backend systems, and Infrastructure as Code.",
+      "Our engineering workflow builds cleanly and iteratively, crafting responsive interfaces, connected automations, grounded AI workflows, custom backend systems, and Infrastructure as Code.",
     keyOutputs: [
       "Modular, maintainable application and API code",
       "Connected integrations and automated workflows",
@@ -82,7 +82,7 @@ export const DETAILED_PROCESS_STAGES: ProcessStep[] = [
     shortDescription:
       "Test, implement and launch with reliability at the centre.",
     detailedDescription:
-      "Before launch, we verify functional behavior, validation, security hygiene, observability, and responsive usability across devices—delivering a smooth, dependable rollout.",
+      "Before launch, we verify functional behavior, validation, security hygiene, observability, and responsive usability across devices, delivering a smooth, dependable rollout.",
     keyOutputs: [
       "Functional, security, and cross-device verification",
       "Repeatable deployment and environment configuration",

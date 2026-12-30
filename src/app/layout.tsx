@@ -1,63 +1,40 @@
-import type { Metadata } from "next";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/600.css";
-import "@fontsource/space-grotesk/700.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
-import { Navbar } from "@/components/navigation/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { MotionProvider } from "@/components/ui/MotionPrimitives";
-import { SITE_CONFIG } from "@/data/site";
+import { Stage } from "@/components/stage/Stage";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_CONFIG.seo.siteUrl),
-  title: {
-    default: SITE_CONFIG.seo.defaultTitle,
-    template: "%s | GP Tech",
-  },
-  description: SITE_CONFIG.seo.defaultDescription,
+  metadataBase: new URL(SITE.url),
+  title: { default: `${SITE.name} | ${SITE.tagline.replace(/\.$/, "")}`, template: `%s | ${SITE.shortName}` },
+  description: SITE.description,
   openGraph: {
     type: "website",
-    siteName: SITE_CONFIG.companyName,
-    title: SITE_CONFIG.seo.defaultTitle,
-    description: SITE_CONFIG.seo.defaultDescription,
-    locale: "en_US",
+    siteName: SITE.name,
+    title: SITE.name,
+    description: SITE.description,
+    locale: "en_IN",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${SITE.name}. ${SITE.tagline}` }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_CONFIG.seo.defaultTitle,
-    description: SITE_CONFIG.seo.defaultDescription,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#051326" };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-[#0B1220] text-[#F4F7FB]">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#2878E5] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-        >
-          Skip to main content
+    <html lang="en" data-tone="dark" suppressHydrationWarning>
+      <body>
+        <a href="#content" className="cut-sm fixed top-3 left-3 z-50 -translate-y-24 bg-white px-5 py-3 font-semibold text-navy focus:translate-y-0">
+          Skip to content
         </a>
-        <MotionProvider>
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </MotionProvider>
+        <Stage />
+        <Header />
+        <main id="content" tabIndex={-1} className="relative outline-none">{children}</main>
+        <Footer />
       </body>
     </html>
   );

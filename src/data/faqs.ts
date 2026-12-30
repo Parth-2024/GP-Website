@@ -17,13 +17,13 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
     id: "standalone-or-roadmap",
     question: "Can engagements start small or integrate into a broader roadmap?",
     answer:
-      "Yes. Any engagement—whether a focused business website, an automation workflow, an AI agent, or cloud infrastructure—can be scoped as a standalone project or integrated into a broader technology roadmap.",
+      "Yes. Any engagement, whether a focused business website, an automation workflow, an AI agent or cloud infrastructure, can be scoped as a standalone project or integrated into a broader technology roadmap.",
   },
   {
     id: "how-we-work",
     question: "What is GP Tech's delivery process?",
     answer:
-      "We follow a structured five-stage methodology—Discover, Strategise, Build, Deploy, and Evolve—so every solution stays aligned with measurable business objectives.",
+      "We follow a structured five-stage methodology: Discover, Strategise, Build, Deploy, and Evolve, so every solution stays aligned with measurable business objectives.",
   },
   {
     id: "how-to-schedule",

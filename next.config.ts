@@ -1,44 +1,35 @@
 import type { NextConfig } from "next";
+import { networkInterfaces } from "node:os";
+
+// While developing, Next.js only trusts "localhost". Without this, opening the site through this
+// computer's network address shows the text but blocks the scripts, so no 3D and no animation.
+const ownAddresses = Object.values(networkInterfaces())
+  .flatMap((list) => list ?? [])
+  .filter((address) => address.family === "IPv4" && !address.internal)
+  .map((address) => address.address);
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  allowedDevOrigins: ownAddresses,
   turbopack: {
+    root: import.meta.dirname,
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
+      "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
   },
+  // Addresses used by earlier versions of the site.
   async redirects() {
-    return [
-      {
-        source: "/services/web-development",
-        destination: "/services/web-app-development",
-        permanent: true,
-      },
-      {
-        source: "/services/mobile-app-development",
-        destination: "/services/web-app-development",
-        permanent: true,
-      },
-      {
-        source: "/services/ai-ml",
-        destination: "/services/ai-agent-workflows",
-        permanent: true,
-      },
-      {
-        source: "/services/software-development",
-        destination: "/services/cloud-custom-software",
-        permanent: true,
-      },
-      {
-        source: "/services/data-science-analytics",
-        destination: "/services/business-automation",
-        permanent: true,
-      },
-    ];
+    const moved: Record<string, string> = {
+      "web-development": "web-app-development",
+      "mobile-app-development": "web-app-development",
+      "ai-ml": "ai-agent-workflows",
+      "software-development": "cloud-custom-software",
+      "data-science-analytics": "business-automation",
+    };
+    return Object.entries(moved).map(([from, to]) => ({
+      source: `/services/${from}`,
+      destination: `/services/${to}`,
+      permanent: true,
+    }));
   },
 };
 

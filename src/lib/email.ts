@@ -76,15 +76,15 @@ export async function sendConsultationEmails(
 
   // Email 1: Notification to GP Tech (reply-to set to client email, never spoofing sender)
   const internalHtml = `
-    <div style="font-family: Inter, Arial, sans-serif; color: #0B1220; line-height: 1.6; max-width: 640px; margin: 0 auto;">
-      <div style="background-color: #0B1220; color: #F4F7FB; padding: 24px 28px; border-radius: 8px 8px 0 0;">
-        <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #21C5E8;">Global Podium Technologies</p>
+    <div style="font-family: Arial, sans-serif; color: #09294C; line-height: 1.6; max-width: 640px; margin: 0 auto;">
+      <div style="background-color: #09294C; color: #F4F7FB; padding: 24px 28px; border-radius: 8px 8px 0 0;">
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8FD3FA;">Global Podium Technologies</p>
         <h1 style="margin: 8px 0 0; font-size: 22px; font-weight: 600;">New Consultation Request – GP Tech</h1>
       </div>
       <div style="border: 1px solid #E2E8F0; border-top: none; padding: 28px; border-radius: 0 0 8px 8px; background-color: #FFFFFF;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
           <tr><td style="padding: 8px 0; color: #64748B; width: 170px;">Client Name</td><td style="padding: 8px 0; font-weight: 600;">${safeName}</td></tr>
-          <tr><td style="padding: 8px 0; color: #64748B;">Email Address</td><td style="padding: 8px 0;"><a href="mailto:${safeEmail}" style="color: #2878E5;">${safeEmail}</a></td></tr>
+          <tr><td style="padding: 8px 0; color: #64748B;">Email Address</td><td style="padding: 8px 0;"><a href="mailto:${safeEmail}" style="color: #2995D1;">${safeEmail}</a></td></tr>
           <tr><td style="padding: 8px 0; color: #64748B;">Company</td><td style="padding: 8px 0;">${safeCompany}</td></tr>
           <tr><td style="padding: 8px 0; color: #64748B;">Phone Number</td><td style="padding: 8px 0;">${safePhone}</td></tr>
           <tr><td style="padding: 8px 0; color: #64748B;">Selected Service</td><td style="padding: 8px 0; font-weight: 600;">${safeService}</td></tr>
@@ -92,9 +92,9 @@ export async function sendConsultationEmails(
           <tr><td style="padding: 8px 0; color: #64748B;">Preferred Time</td><td style="padding: 8px 0;">${safeTime} (Asia/Kolkata)</td></tr>
           <tr><td style="padding: 8px 0; color: #64748B;">Submitted At</td><td style="padding: 8px 0;">${safeTimestamp}</td></tr>
         </table>
-        <div style="margin-top: 20px; padding: 16px; background-color: #F4F7FB; border-left: 3px solid #2878E5; border-radius: 4px;">
+        <div style="margin-top: 20px; padding: 16px; background-color: #F4F7FB; border-left: 3px solid #2995D1; border-radius: 4px;">
           <p style="margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #475569;">Project Requirements</p>
-          <p style="margin: 0; font-size: 14px; color: #0B1220;">${safeRequirements}</p>
+          <p style="margin: 0; font-size: 14px; color: #09294C;">${safeRequirements}</p>
         </div>
       </div>
     </div>
@@ -137,9 +137,9 @@ export async function sendConsultationEmails(
 
   // Email 2: Acknowledgement to Client
   const clientHtml = `
-    <div style="font-family: Inter, Arial, sans-serif; color: #0B1220; line-height: 1.6; max-width: 600px; margin: 0 auto;">
-      <div style="background-color: #0B1220; color: #F4F7FB; padding: 24px 28px; border-radius: 8px 8px 0 0;">
-        <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #21C5E8;">Global Podium Technologies</p>
+    <div style="font-family: Arial, sans-serif; color: #09294C; line-height: 1.6; max-width: 600px; margin: 0 auto;">
+      <div style="background-color: #09294C; color: #F4F7FB; padding: 24px 28px; border-radius: 8px 8px 0 0;">
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8FD3FA;">Global Podium Technologies</p>
         <h1 style="margin: 8px 0 0; font-size: 20px; font-weight: 600;">We Received Your Consultation Request</h1>
       </div>
       <div style="border: 1px solid #E2E8F0; border-top: none; padding: 28px; border-radius: 0 0 8px 8px; background-color: #FFFFFF;">
@@ -195,14 +195,10 @@ export async function sendConsultationEmails(
     text: clientText,
   });
 
+  // The team already has the request, so a failed acknowledgement is logged, not shown:
+  // an error here would make the visitor send the same request twice.
   if (clientResult.error) {
     console.error("[Consultation API] Client acknowledgement send failed:", clientResult.error.name);
-    return {
-      ok: false,
-      errorCode: "EMAIL_DELIVERY_FAILED",
-      errorMessage:
-        "Your request reached our team, but the confirmation email to your inbox failed to send. Please verify your email address or try again.",
-    };
   }
 
   return { ok: true };

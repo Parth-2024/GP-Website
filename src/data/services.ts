@@ -9,13 +9,11 @@ export const SERVICES: ServiceDefinition[] = [
     verticalNumber: "01",
     slug: "web-app-development",
     title: "Web & App Development",
-    shortTitle: "Web & App Development",
-    icon: "Code2",
     tagline: "Digital experiences. Built to perform.",
     shortDescription:
       "We design and develop modern, responsive and scalable digital platforms that help businesses establish their presence, engage audiences and deliver seamless digital experiences.",
     heroDescription:
-      "Digital experiences that perform — modern corporate websites, custom web applications, progressive web apps, and Android & iOS mobile experiences.",
+      "Digital experiences that perform: modern corporate websites, custom web applications, progressive web apps, and Android & iOS mobile experiences.",
     introduction:
       "Your digital platforms shape how customers, partners, and teams interact with your organisation every day. Global Podium Technologies designs and develops responsive websites, portals, marketplaces, progressive web apps, and mobile applications engineered for speed, usability, and long-term scalability.",
     engagementNote:
@@ -129,14 +127,12 @@ export const SERVICES: ServiceDefinition[] = [
       },
     ],
     ctaLabel: "Discuss Your Web & App Project",
-    visualVariant: "web-app-development",
+    formation: "web",
   },
   {
     verticalNumber: "02",
     slug: "business-automation",
     title: "Business Automation",
-    shortTitle: "Business Automation",
-    icon: "Workflow",
     tagline: "Less manual work. More meaningful progress.",
     shortDescription:
       "We streamline repetitive processes, reduce operational bottlenecks and improve productivity through connected automation.",
@@ -255,21 +251,19 @@ export const SERVICES: ServiceDefinition[] = [
       },
     ],
     ctaLabel: "Discuss Your Automation Project",
-    visualVariant: "business-automation",
+    formation: "automation",
   },
   {
     verticalNumber: "03",
     slug: "ai-agent-workflows",
     title: "AI & Agent Workflows",
-    shortTitle: "AI & Agent Workflows",
-    icon: "BrainCircuit",
     tagline: "Making AI work for your business.",
     shortDescription:
       "We develop AI-powered solutions and intelligent agents that help process information, support decisions and deliver smarter customer and operational experiences.",
     heroDescription:
-      "Intelligent systems that work for your business — custom AI integrations, chatbots, RAG knowledge systems, intelligent document processing, and autonomous multi-agent workflows.",
+      "Intelligent systems that work for your business: custom AI integrations, chatbots, RAG knowledge systems, intelligent document processing, and autonomous multi-agent workflows.",
     introduction:
-      "Adopting AI meaningfully requires more than connecting a generic prompt box. Global Podium Technologies builds grounded, reliable AI systems and agent workflows—combining retrieval-augmented generation, structured tool calling, and human-in-the-loop guardrails so AI delivers practical operational value.",
+      "Adopting AI meaningfully requires more than connecting a generic prompt box. Global Podium Technologies builds grounded, reliable AI systems and agent workflows, combining retrieval-augmented generation, structured tool calling, and human-in-the-loop guardrails so AI delivers practical operational value.",
     engagementNote:
       "Engagements can be scoped as standalone projects or integrated into a broader technology roadmap.",
     problemsSolved: [
@@ -381,19 +375,17 @@ export const SERVICES: ServiceDefinition[] = [
       },
     ],
     ctaLabel: "Discuss Your AI & Agent Project",
-    visualVariant: "ai-agent-workflows",
+    formation: "ai",
   },
   {
     verticalNumber: "04",
     slug: "cloud-custom-software",
     title: "Cloud & Custom Software",
-    shortTitle: "Cloud & Custom Software",
-    icon: "CloudCog",
     tagline: "Software engineered around your needs.",
     shortDescription:
       "We build customised software and cloud-based systems designed around your operational requirements, business objectives and growth plans.",
     heroDescription:
-      "Scalable, secure and tailored solutions — enterprise software, SaaS product engineering, cloud applications, database architecture, and system modernisation.",
+      "Scalable, secure and tailored solutions: enterprise software, SaaS product engineering, cloud applications, database architecture, and system modernisation.",
     introduction:
       "Generic software forces your organisation to adapt to someone else's assumptions. Global Podium Technologies engineers custom enterprise systems, SaaS products, and cloud-native applications built around your exact business rules, data models, and long-term growth plans.",
     engagementNote:
@@ -507,19 +499,17 @@ export const SERVICES: ServiceDefinition[] = [
       },
     ],
     ctaLabel: "Discuss Your Software & Cloud Project",
-    visualVariant: "cloud-custom-software",
+    formation: "cloud",
   },
   {
     verticalNumber: "05",
     slug: "autonomous-infrastructure",
     title: "Autonomous Infrastructure",
-    shortTitle: "Autonomous Infrastructure",
-    icon: "ServerCog",
     tagline: "Infrastructure designed for the next generation.",
     shortDescription:
       "We help organisations move towards intelligent, scalable and self-managing technology environments through infrastructure engineering and automation.",
     heroDescription:
-      "Self-managing, reliable and future-ready systems — cloud architecture, DevOps automation, CI/CD pipelines, Infrastructure as Code, containerisation, and observability.",
+      "Self-managing, reliable and future-ready systems: cloud architecture, DevOps automation, CI/CD pipelines, Infrastructure as Code, containerisation, and observability.",
     introduction:
       "Modern software needs infrastructure that deploys predictably, scales under load, and surfaces health issues before users feel them. Global Podium Technologies engineers automated, observable, and resilient cloud foundations designed for high reliability and minimal manual firefighting.",
     engagementNote:
@@ -633,7 +623,7 @@ export const SERVICES: ServiceDefinition[] = [
       },
     ],
     ctaLabel: "Discuss Your Infrastructure Project",
-    visualVariant: "autonomous-infrastructure",
+    formation: "infra",
   },
 ];
 

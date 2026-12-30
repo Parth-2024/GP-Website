@@ -1,49 +1,66 @@
 import type { Metadata } from "next";
-import { Briefcase } from "lucide-react";
-import { PortfolioGallery } from "@/components/portfolio/PortfolioGallery";
-import { FinalCtaSection } from "@/components/home/FinalCtaSection";
-import { HeroEntrance } from "@/components/ui/MotionPrimitives";
+import Link from "next/link";
+import { ClosingCta } from "@/components/site/ClosingCta";
+import { PageHero } from "@/components/site/PageHero";
+import { SolidSection } from "@/components/ui/Section";
+import { TiltCard } from "@/components/ui/TiltCard";
+import { PROJECTS } from "@/data/projects";
+import { SERVICES } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "Our Work",
-  description:
-    "Explore Global Podium Technologies (GP Tech) work and capability categories across Web & App Development, Business Automation, AI & Agent Workflows, Cloud & Custom Software, and Autonomous Infrastructure.",
-  alternates: {
-    canonical: "/portfolio",
-  },
+  title: "Use cases",
+  description: "Fifteen situations Global Podium Technologies can help with, across web, automation, AI, software and infrastructure.",
+  alternates: { canonical: "/portfolio" },
 };
 
-export default function PortfolioPage() {
+export default function UseCasesPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-[#0B1220] py-16 sm:py-24">
-        <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-65" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <HeroEntrance>
-            <div className="max-w-3xl">
-              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#21C5E8]">
-                <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Our Work</span>
-              </p>
-              <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-[#F4F7FB] sm:text-5xl">
-                Turning Ideas Into Reliable Digital Systems
-              </h1>
-              <p className="mt-5 text-lg leading-relaxed text-[#94A3B8]">
-                Filter our portfolio by technology practice or request a tailored
-                walkthrough relevant to your project goals.
-              </p>
+      <PageHero
+        formation="infra"
+        title="What we could build for you."
+        lead="Fifteen situations we can help with. They are examples of the work we take on, not client case studies."
+      />
+
+      {/* Appears once approved client projects are added to src/data/projects.ts */}
+      {PROJECTS.length > 0 && (
+        <SolidSection tone="dark">
+          <div className="wrap">
+            <h2 className="title rise">Client projects</h2>
+            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {PROJECTS.map((p) => (
+                <TiltCard key={p.id} className="border border-line bg-panel p-6">
+                  <p className="text-sm text-accent">{p.category}</p>
+                  <h3 className="mt-2 text-xl">{p.detailUrl ? <a href={p.detailUrl}>{p.title}</a> : p.title}</h3>
+                  <p className="mt-3 text-soft">{p.shortDescription}</p>
+                  <p className="mt-5 text-sm">{p.technologies.join(", ")}</p>
+                </TiltCard>
+              ))}
             </div>
-          </HeroEntrance>
-        </div>
-      </section>
+          </div>
+        </SolidSection>
+      )}
 
-      <section className="bg-[#F4F7FB] py-16 text-[#0B1220] sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <PortfolioGallery />
+      <SolidSection>
+        <div className="wrap space-y-20">
+          {SERVICES.map((s) => (
+            <section key={s.slug} aria-labelledby={`uc-${s.slug}`} className="grid gap-x-12 gap-y-6 lg:grid-cols-[1fr_2fr]">
+              <h2 id={`uc-${s.slug}`} className="max-w-[12ch] text-3xl">
+                <Link href={`/services/${s.slug}`} className="hover:text-accent">{s.title}</Link>
+              </h2>
+              <ul>
+                {s.useCases.map((u) => (
+                  <li key={u.title} className="grid gap-x-8 gap-y-1 border-t border-line py-5 sm:grid-cols-2">
+                    <h3 className="text-lg [font-stretch:104%]">{u.title}</h3>
+                    <p className="text-soft">{u.scenario}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
-      </section>
-
-      <FinalCtaSection />
+      </SolidSection>
+      <ClosingCta title="Is your situation different? Tell us about it." />
     </>
   );
 }
